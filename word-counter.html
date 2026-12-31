@@ -1,3 +1,53 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عداد الكلمات والحروف العربي مجانًا</title><meta name="description" content="عداد كلمات وحروف وجمل عربي مجاني يعمل فورًا في المتصفح مع وقت القراءة التقديري."><style>*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px;line-height:1.8}main{max-width:820px;margin:auto}h1{color:#38bdf8}a{color:#38bdf8}.card{background:#1e293b;border-radius:16px;padding:20px;margin:16px 0}textarea,input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:16px}button{background:#0284c7;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-size:16px;cursor:pointer;margin:8px 0}button:hover{background:#0369a1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#0f172a;border-radius:12px;padding:14px;text-align:center}.stat b{font-size:26px;color:#38bdf8;display:block}footer{text-align:center;margin-top:36px;color:#94a3b8}label{display:block;margin:10px 0 4px}</style></head><body><main><h1>عداد الكلمات والحروف</h1><div class="card"><textarea id="t" rows="9" placeholder="الصق النص هنا..."></textarea><div class="grid">
-<div class="stat"><b id="w">0</b>كلمة</div><div class="stat"><b id="c">0</b>حرف</div><div class="stat"><b id="cn">0</b>حرف بدون مسافات</div><div class="stat"><b id="s">0</b>جملة</div><div class="stat"><b id="r">0</b>دقيقة قراءة</div></div></div>
-<script>const t=document.getElementById('t');t.oninput=()=>{const v=t.value,words=v.trim()?v.trim().split(/\s+/).length:0;w.textContent=words;c.textContent=v.length;cn.textContent=v.replace(/\s/g,'').length;s.textContent=(v.match(/[.!؟?。]+/g)||[]).length;r.textContent=words?Math.max(1,Math.round(words/180)):0}</script><footer>أدوات مجانية من <a href="https://www.araffeny.com/">عرفني | أدوات الذكاء الاصطناعي بالعربي</a> · <a href="index.html">كل الأدوات</a></footer></main></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عداد الكلمات والحروف العربي مجانًا</title>
+<meta name="description" content="عداد كلمات وحروف وجمل عربي مجاني يعمل فورًا في المتصفح مع وقت القراءة التقديري.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <span class="badge reveal">📝 عداد فوري في متصفحك</span>
+  <h1 class="reveal">عداد الكلمات والحروف</h1>
+  <div class="card reveal">
+    <label for="t">النص</label>
+    <textarea id="t" rows="9" placeholder="الصق النص هنا..."></textarea>
+    <div class="grid" aria-live="polite">
+      <div class="stat"><b id="w">0</b>كلمة</div>
+      <div class="stat"><b id="c">0</b>حرف</div>
+      <div class="stat"><b id="cn">0</b>حرف بدون مسافات</div>
+      <div class="stat"><b id="s">0</b>جملة</div>
+      <div class="stat"><b id="r">0</b>دقيقة قراءة</div>
+    </div>
+    <button type="button" class="ghost" id="copyStats">نسخ النتيجة</button>
+  </div>
+  <footer>أدوات مجانية من <a href="https://www.araffeny.com/">عرفني | أدوات الذكاء الاصطناعي بالعربي</a> · <a href="index.html">كل الأدوات</a></footer>
+</main>
+<script src="app.js"></script>
+<script>
+const t=document.getElementById('t');
+const els={w:document.getElementById('w'),c:document.getElementById('c'),
+  cn:document.getElementById('cn'),s:document.getElementById('s'),r:document.getElementById('r')};
+let stats={words:0,chars:0,noSpace:0,sentences:0,read:0};
+t.addEventListener('input',()=>{
+  const v=t.value;
+  stats.words=v.trim()?v.trim().split(/\s+/).length:0;
+  stats.chars=v.length;
+  stats.noSpace=v.replace(/\s/g,'').length;
+  stats.sentences=(v.match(/[.!؟?。]+/g)||[]).length;
+  stats.read=stats.words?Math.max(1,Math.round(stats.words/180)):0;
+  animateNumber(els.w,stats.words,{duration:350});
+  animateNumber(els.c,stats.chars,{duration:350});
+  animateNumber(els.cn,stats.noSpace,{duration:350});
+  animateNumber(els.s,stats.sentences,{duration:350});
+  animateNumber(els.r,stats.read,{duration:350});
+});
+document.getElementById('copyStats').addEventListener('click',function(){
+  copyText('كلمات: '+stats.words+' · حروف: '+stats.chars+' · بدون مسافات: '+stats.noSpace+
+    ' · جمل: '+stats.sentences+' · دقائق قراءة: '+stats.read,this);
+});
+</script>
+</body>
+</html>
